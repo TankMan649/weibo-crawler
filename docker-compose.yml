@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  weibo-crawler:
+    build: .
+    container_name: weibo-crawler
+    env_file:
+      - .env
+    volumes:
+      - ./output:/app/output
+      - ./logs:/app/logs
+    command: >
+      crawl-posts
+      --query "中国"
+      --start-date "2024-01-01"
+      --end-date "2024-01-31"
+      --format json
+      --format csv
+    restart: unless-stopped

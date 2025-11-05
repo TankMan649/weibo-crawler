@@ -1,0 +1,54 @@
+[tool.poetry]
+name = "weibo-crawler"
+version = "2.0.0"
+description = "Modern async Weibo crawler with multi-format export support"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "weibo_crawler", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+httpx = "^0.27.0"
+pydantic = "^2.6.0"
+pydantic-settings = "^2.1.0"
+typer = {extras = ["all"], version = "^0.12.0"}
+rich = "^13.7.0"
+loguru = "^0.7.2"
+beautifulsoup4 = "^4.12.3"
+lxml = "^5.1.0"
+pandas = "^2.2.0"
+openpyxl = "^3.1.2"
+fake-useragent = "^1.5.1"
+tenacity = "^8.2.3"
+python-dotenv = "^1.0.1"
+aiosqlite = "^0.19.0"
+pyarrow = "^15.0.0"
+fastparquet = "^2024.2.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-asyncio = "^0.23.4"
+black = "^24.1.1"
+ruff = "^0.2.1"
+mypy = "^1.8.0"
+
+[tool.poetry.scripts]
+weibo-crawler = "weibo_crawler.cli:app"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
